@@ -1,9 +1,8 @@
 import '../(home)/globals.css';
 import './legal.css';
-import LegalHeader from '@/components/legal/LegalHeader';
+import ChatProvider from '@/components/ChatProvider';
 import Footer from '@/components/Footer';
-import ReadingProgress from '@/components/ReadingProgress';
-import BackToTop from '@/components/BackToTop';
+import Header from '@/components/Header';
 
 export const viewport = {
   width: 'device-width',
@@ -29,11 +28,11 @@ export default function LegalRootLayout({ children }) {
         />
       </head>
       <body className="legal-body-root">
-        <ReadingProgress />
-        <LegalHeader />
-        {children}
-        <Footer />
-        <BackToTop threshold={500} />
+        <ChatProvider>
+          <Header isSubpage />
+          {children}
+          <Footer />
+        </ChatProvider>
       </body>
     </html>
   );

@@ -1,9 +1,7 @@
-import LegalToc from './LegalToc';
-import { LEGAL_EMAIL, LEGAL_ORDER, LEGAL_PAGES, LEGAL_UPDATED } from '@/lib/legal';
+import { LEGAL_EMAIL, LEGAL_PAGES, LEGAL_UPDATED } from '@/lib/legal';
 
 export default function LegalPage({ pageKey }) {
   const page = LEGAL_PAGES[pageKey];
-  const others = LEGAL_ORDER.filter((k) => k !== pageKey).map((k) => LEGAL_PAGES[k]);
 
   return (
     <main id="top" className="legal">
@@ -27,8 +25,6 @@ export default function LegalPage({ pageKey }) {
       </section>
 
       <div className="wrap legal-layout">
-        <LegalToc sections={page.sections} />
-
         <article className="legal-body">
           {page.sections.map((s, i) => (
             <section key={s.id} id={s.id} className="legal-section">
@@ -62,15 +58,6 @@ export default function LegalPage({ pageKey }) {
             <a className="btn" href={'mailto:' + LEGAL_EMAIL}>Email us</a>
           </section>
 
-          <div className="legal-more">
-            {others.map((o) => (
-              <a key={o.path} href={o.path} className="legal-more-card">
-                <small>Also read</small>
-                <strong>{o.nav}</strong>
-                <span aria-hidden="true">→</span>
-              </a>
-            ))}
-          </div>
         </article>
       </div>
     </main>

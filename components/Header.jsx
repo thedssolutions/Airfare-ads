@@ -14,7 +14,7 @@ const NAV = [
   { href: '#faq', label: 'FAQ' },
 ];
 
-export default function Header() {
+export default function Header({ isSubpage = false }) {
   const { openChat } = useChat();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState(null);
@@ -65,13 +65,13 @@ export default function Header() {
         />
       )}
       <div className="wrap nav">
-        <a className="brand" href="#home" aria-label="Airfare Travel home">
+        <a className="brand" href={isSubpage ? '/' : '#home'} aria-label="Airfare Travel home">
           <Logo />
         </a>
 
         <nav className={'links' + (menuOpen ? ' show' : '')} id="mainNav" aria-label="Main navigation">
           <div className="nav-drawer-head">
-            <a className="brand" href="#home" aria-label="Airfare Travel home">
+            <a className="brand" href={isSubpage ? '/' : '#home'} aria-label="Airfare Travel home">
               <Logo />
             </a>
             <button
@@ -87,7 +87,7 @@ export default function Header() {
           {NAV.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={isSubpage && item.href.startsWith('#') ? `/${item.href}` : item.href}
               aria-current={item.href === '#' + activeId ? 'location' : undefined}
               onClick={() => setMenuOpen(false)}
             >
