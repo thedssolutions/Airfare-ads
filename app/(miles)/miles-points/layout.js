@@ -5,7 +5,7 @@ const title = 'Miles & Points Travel Assistance | Airfare Travel';
 const description =
   'Explore ways to use eligible airline miles, hotel points and reward balances for flights, stays, car rentals and complete trips, with patient senior-friendly assistance from Airfare Travel.';
 
-export const metadata = { title, description };
+export const metadata = { title, description, icons: { icon: '/icon.svg' } };
 
 export const viewport = {
   width: 'device-width',

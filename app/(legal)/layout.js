@@ -14,6 +14,7 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL('https://www.airfare-travel.com'),
+  icons: { icon: '/icon.svg' },
 };
 
 export default function LegalRootLayout({ children }) {
