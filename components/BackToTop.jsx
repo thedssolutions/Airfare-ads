@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react';
 
-export default function BackToTop() {
+export default function BackToTop({ threshold = 600 }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 600);
+    const update = () => setVisible(window.scrollY > threshold);
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
-  }, []);
+  }, [threshold]);
 
   return (
     <button

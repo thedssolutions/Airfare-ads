@@ -19,7 +19,15 @@ export function useChat() {
 
 let tawkStarted = false; // guards against double-loading (React strict mode / remounts)
 
-export default function ChatProvider({ children }) {
+const HOME_CONFIG = {
+  defaultTopic: 'I would like help planning my journey.',
+  defaultSource: 'Airfare Travel main website',
+  emailSubject: 'Airfare Travel — Travel assistance',
+  emailFallbackTopic: 'planning my journey',
+};
+
+export default function ChatProvider({ children, config }) {
+  const cfg = { ...HOME_CONFIG, ...config };
   const readyRef = useRef(false);
   const pendingRef = useRef(null);
   const timerRef = useRef(null);
@@ -47,7 +55,7 @@ export default function ChatProvider({ children }) {
         api.setAttributes(
           {
             'enquiry-topic': context,
-            'page-source': String(source || 'Airfare Travel main website').slice(0, 120),
+            'page-source': String(source || cfg.defaultSource).slice(0, 120),
           },
           function () {}
         );
@@ -69,12 +77,12 @@ export default function ChatProvider({ children }) {
       }, 350);
     }
     return true;
-  }, []);
+  }, [cfg.defaultSource]);
 
   const openChat = useCallback(
     (topic, source) => {
-      const context = String(topic || 'I would like help planning my journey.').slice(0, 240);
-      const pageSource = source || 'Airfare Travel main website';
+      const context = String(topic || cfg.defaultTopic).slice(0, 240);
+      const pageSource = source || cfg.defaultSource;
       window.pendingAirfareChatTopic = context;
       if (readyRef.current) {
         openLiveChat(context, pageSource);
@@ -86,9 +94,9 @@ export default function ChatProvider({ children }) {
         return;
       }
       // No chat account connected: go straight to an email draft, not a fake chat panel.
-      window.location.href = buildChatEmail(context);
+      window.location.href = buildChatEmail(context, cfg.emailSubject, cfg.emailFallbackTopic);
     },
-    [openLiveChat, showToast]
+    [openLiveChat, showToast, cfg.defaultTopic, cfg.defaultSource, cfg.emailSubject, cfg.emailFallbackTopic]
   );
 
   // Load the Tawk.to widget once.

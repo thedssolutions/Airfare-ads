@@ -3,20 +3,16 @@
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import { useChat } from './ChatProvider';
+import { restoreSettings, setFont, toggleTheme } from '@/lib/settings';
 
 const NAV = [
   { href: '#services', label: 'Services' },
   { href: '#how', label: 'How it works' },
   { href: '#timing', label: 'Fare timing' },
   { href: '#senior', label: 'Senior travel' },
-  { href: 'airfare_travel_miles_points_v5_warm_palette.html', label: 'Miles & Points' },
+  { href: '/miles-points', label: 'Miles & Points' },
   { href: '#faq', label: 'FAQ' },
 ];
-
-function setFont(n) {
-  document.documentElement.style.setProperty('--base', n + 'px');
-  try { localStorage.setItem('airfare-font', String(n)); } catch (e) {}
-}
 
 export default function Header() {
   const { openChat } = useChat();
@@ -25,12 +21,23 @@ export default function Header() {
 
   // Restore saved theme + font size.
   useEffect(() => {
-    try {
-      if (localStorage.getItem('airfare-theme') === 'day') document.body.classList.add('day');
-      const storedFont = localStorage.getItem('airfare-font');
-      if (storedFont) setFont(Number(storedFont));
-    } catch (e) {}
+    restoreSettings();
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    document.body.classList.add('nav-open');
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.classList.remove('nav-open');
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen]);
 
   // Highlight the nav link of the section currently in view.
   useEffect(() => {
@@ -47,21 +54,36 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
-  const toggleTheme = () => {
-    document.body.classList.toggle('day');
-    try {
-      localStorage.setItem('airfare-theme', document.body.classList.contains('day') ? 'day' : 'dark');
-    } catch (e) {}
-  };
-
   return (
     <header className="header">
+      {menuOpen && (
+        <button
+          className="nav-backdrop"
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
       <div className="wrap nav">
         <a className="brand" href="#home" aria-label="Airfare Travel home">
           <Logo />
         </a>
 
         <nav className={'links' + (menuOpen ? ' show' : '')} id="mainNav" aria-label="Main navigation">
+          <div className="nav-drawer-head">
+            <a className="brand" href="#home" aria-label="Airfare Travel home">
+              <Logo />
+            </a>
+            <button
+              className="nav-close"
+              type="button"
+              aria-label="Close navigation"
+              onClick={() => setMenuOpen(false)}
+            >
+              ×
+            </button>
+          </div>
+          <p className="nav-drawer-label">Explore Airfare Travel</p>
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -72,6 +94,15 @@ export default function Header() {
               {item.label}
             </a>
           ))}
+          <button
+            className="btn nav-drawer-chat"
+            onClick={() => {
+              setMenuOpen(false);
+              openChat('I would like to speak with a friendly travel specialist.', 'Mobile navigation chat button');
+            }}
+          >
+            Chat with a specialist <span aria-hidden="true">→</span>
+          </button>
         </nav>
 
         <div className="tools">

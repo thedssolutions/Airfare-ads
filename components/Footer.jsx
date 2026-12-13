@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap footgrid">
         <div>
-          <a className="brand" href="#home">
+          <a className="brand" href="/">
             <Logo />
           </a>
           <p>Independent flight-booking assistance for travelers who value clarity, comfort, and personal support.</p>
@@ -19,10 +19,10 @@ export default function Footer() {
         </div>
         <div>
           <div className="footlinks">
-            <a href="https://www.airfare-travel.com/">Home</a>
-            <a href="https://www.airfare-travel.com/privacy">Privacy Policy</a>
-            <a href="https://www.airfare-travel.com/terms">Terms & Conditions</a>
-            <a href="https://www.airfare-travel.com/refund-policy">Refund & Cancellation Policy</a>
+            <a href="/">Home</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms & Conditions</a>
+            <a href="/refund-policy">Refund & Cancellation Policy</a>
           </div>
           <p className="agency-disclosure">
             Airfare Travel is an independent travel agency and is not an airline, airline-owned company, or official airline
