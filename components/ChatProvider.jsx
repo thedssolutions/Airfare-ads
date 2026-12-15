@@ -31,6 +31,8 @@ export default function ChatProvider({ children, config }) {
   const readyRef = useRef(false);
   const pendingRef = useRef(null);
   const timerRef = useRef(null);
+  const pageDelayFinishedRef = useRef(false);
+  const autoOpenedRef = useRef(false);
 
   // presence: null = still checking, otherwise 'online' | 'away' | 'offline'
   const [presence, setPresence] = useState(null);
@@ -107,6 +109,42 @@ export default function ChatProvider({ children, config }) {
     window.Tawk_API = window.Tawk_API || {};
     window.Tawk_LoadStart = new Date();
 
+    const openChatWhenReady = function () {
+      if (!pageDelayFinishedRef.current || !readyRef.current || autoOpenedRef.current) return;
+
+      try {
+        if (sessionStorage.getItem('airfare_chat_opened') === '1') return;
+      } catch (e) {}
+
+      if (
+        typeof window.Tawk_API.isChatMaximized === 'function' &&
+        window.Tawk_API.isChatMaximized()
+      ) {
+        return;
+      }
+
+      if (
+        typeof window.Tawk_API.isChatOngoing === 'function' &&
+        window.Tawk_API.isChatOngoing()
+      ) {
+        return;
+      }
+
+      autoOpenedRef.current = true;
+
+      if (typeof window.Tawk_API.setChatInputMessage === 'function') {
+        window.Tawk_API.setChatInputMessage(
+          'Hi! Need help finding senior fares or booking a flight? Tell me your departure city and destination.'
+        );
+      }
+
+      window.Tawk_API.maximize();
+
+      try {
+        sessionStorage.setItem('airfare_chat_opened', '1');
+      } catch (e) {}
+    };
+
     window.Tawk_API.onBeforeLoad = function () {
       if (typeof window.Tawk_API.hideWidget === 'function') window.Tawk_API.hideWidget();
     };
@@ -124,6 +162,7 @@ export default function ChatProvider({ children, config }) {
         closeToast();
         openLiveChat(pending.topic, pending.source);
       }
+      openChatWhenReady();
     };
 
     window.Tawk_API.onStatusChange = function (status) {
@@ -148,6 +187,11 @@ export default function ChatProvider({ children, config }) {
       }
     };
     document.head.appendChild(script);
+
+    window.setTimeout(function () {
+      pageDelayFinishedRef.current = true;
+      openChatWhenReady();
+    }, 3000);
 
     // If a network filter or slow connection prevents the widget from loading,
     // offer a clear email fallback instead of a permanent loading message.
