@@ -1,0 +1,49 @@
+/* Policy pages — built on the same variables/tokens as the main site (see ../(home)/globals.css). */
+html{-webkit-text-size-adjust:100%}
+body.legal-body-root{overflow-x:hidden}
+.legal{min-height:60vh}
+.legal a:not(.btn){color:var(--gold)}
+.legal-hero{padding:46px 0 34px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,rgba(200,154,80,.10),transparent 55%),transparent}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);margin-bottom:22px}
+.crumbs a{color:var(--muted)!important}.crumbs a:hover{color:var(--gold)!important;text-decoration:underline}
+.legal-hero h1{font:500 clamp(34px,5.4vw,60px)/1.1 'Playfair Display',serif;letter-spacing:-.02em;margin:16px 0 14px;color:var(--ink);overflow-wrap:anywhere}
+.legal-intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:720px;margin:0}
+.legal-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:12px;color:var(--muted)}
+.legal-meta span:first-child{padding:6px 12px;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:var(--ink)}
+.legal-meta .tick:before{content:'✓';color:var(--gold);font-weight:700;margin-right:7px}
+
+.legal-layout{max-width:900px;padding:48px 0 30px}
+.legal-body{min-width:0;max-width:820px;margin:0 auto}
+.legal-section{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.legal-section h2{display:flex;align-items:baseline;gap:14px;font:500 clamp(24px,2.6vw,31px)/1.25 'Playfair Display',serif;margin:0 0 16px;color:var(--ink)}
+.legal-num{font-size:.62em;color:var(--gold);letter-spacing:.06em;flex:0 0 auto}
+.legal-section p{font-size:16px;line-height:1.85;color:var(--muted);margin:0 0 14px;overflow-wrap:anywhere}
+.legal-section ul{list-style:none;padding:0;margin:4px 0 16px;display:grid;gap:10px}
+.legal-section li{position:relative;padding-left:26px;font-size:16px;line-height:1.75;color:var(--muted);overflow-wrap:anywhere}
+.legal-section li:before{content:'✓';position:absolute;left:0;top:0;color:var(--gold);font-weight:700}
+
+.legal-contact{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 32px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(115deg,#142b41,#1d3850);color:#F4EFE5;margin-top:6px;scroll-margin-top:100px}
+.legal-contact h2{font:500 28px/1.2 'Playfair Display',serif;margin:8px 0;color:#FFF9EF}
+.legal-contact p{margin:0;font-size:15px;line-height:1.75;color:#D5DCE3;overflow-wrap:anywhere}
+.legal-contact a:not(.btn){color:#E8C27D!important;text-decoration:underline}
+.legal-contact .eyebrow{color:#E2B96F}
+.legal-contact .btn{flex:0 0 auto}
+
+.legal-body-root .footer{margin-top:40px;padding-bottom:40px}
+
+@media(max-width:640px){
+  .legal-hero{padding:28px 0 24px}
+  .crumbs{margin-bottom:16px}
+  .legal-intro{font-size:16px;line-height:1.75}
+  .legal-meta{gap:8px 14px}
+  .legal-meta span:first-child{width:100%;border-radius:8px}
+  .legal-layout{padding:20px 0 10px}
+  .legal-section{padding-bottom:24px;margin-bottom:24px;scroll-margin-top:84px}
+  .legal-section h2{gap:10px}
+  .legal-section p,.legal-section li{font-size:15.5px;line-height:1.8}
+  .legal-contact{flex-direction:column;align-items:stretch;padding:24px 20px}
+  .legal-contact h2{font-size:25px}
+  .legal-contact .btn{width:100%}
+  .legal-body-root .footer{padding-bottom:36px}
+}
+.legal-body-root .footer .brand,.legal-body-root .footer .brand *{text-decoration:none}
