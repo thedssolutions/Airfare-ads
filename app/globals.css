@@ -309,17 +309,21 @@ body.day{
 @keyframes call-button-glow{0%,100%{box-shadow:0 0 0 3px rgba(255,211,125,.2),0 5px 16px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 7px rgba(255,211,125,.28),0 7px 22px rgba(226,177,89,.42)}}
 @media(max-width:640px){
  .hero{padding-top:27px}.hero h1{font-size:clamp(42px,11vw,54px);line-height:1.05}.hero .lead{font-size:16px}.hero .chat-primary{width:100%;min-width:0}.hero-photo{height:255px}.welcome-chat{grid-template-columns:1fr;padding:23px 20px;gap:18px;margin-bottom:53px}.welcome-chat-action{min-width:0;width:100%;min-height:76px}
- .nav{height:62px}
+ .nav{height:62px;width:calc(100% - 28px);gap:8px}
  .brandmark{width:32px;height:32px}
  .brand strong{font-size:14px!important;letter-spacing:.015em}
  .brand small{display:block;width:max-content;max-width:none;font-size:5px!important;letter-spacing:.045em;white-space:nowrap}
- .nav>.brand .brand-subtitle{display:block!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;font-size:5px!important;letter-spacing:.02em!important}
+ .nav>.brand .brand-subtitle{display:block!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;font-size:5px!important;letter-spacing:0!important}
+ .nav>.header-call-button svg{width:16px;height:16px}
+ .hero .chat-primary{gap:7px;padding:14px 10px;font-size:14px!important}
+ .hero .chat-primary .hero-call-number{white-space:nowrap;font-size:14px}
+ .hero .chat-primary .hero-call-arrow{display:none}
  .tools{gap:6px}
- .nav>.header-call-button{display:inline-flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:7px;width:max-content;min-width:max-content;min-height:42px;margin-left:6px;padding:0 12px;border:1px solid #FFE2A3;border-radius:999px;background:linear-gradient(135deg,#FFE6A8,#E8B653 58%,#D28B32);color:#10263B;font-size:11px;font-weight:900;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 3px rgba(255,211,125,.22),0 5px 16px rgba(0,0,0,.32);animation:call-button-glow 2s ease-in-out infinite}
+ .nav>.header-call-button{display:inline-flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:6px;width:max-content;min-width:max-content;min-height:40px;margin-left:0;padding:0 9px;border:1px solid #FFE2A3;border-radius:999px;background:linear-gradient(135deg,#FFE6A8,#E8B653 58%,#D28B32);color:#10263B;font-size:10px;font-weight:900;letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 3px rgba(255,211,125,.22),0 5px 16px rgba(0,0,0,.32);animation:call-button-glow 2s ease-in-out infinite}
  .nav>.header-call-button span{display:inline-block;flex:none;white-space:nowrap}
  .nav>.header-call-button svg{width:17px;height:17px}
- .nav>.brand{gap:7px;flex:0 0 auto}
- .nav>.brand>span:last-child{display:block;flex:none;width:max-content;max-width:none;white-space:nowrap}
+ .nav>.brand{gap:6px;flex:1 1 auto;min-width:0;margin-right:0}
+ .nav>.brand>span:last-child{display:block;flex:1 1 auto;width:auto;min-width:0;max-width:100%;white-space:nowrap}
  .header-call-button svg{flex:none}
  .mobilebar .mobile-chat-cta{min-height:68px;padding:9px 12px}
  .mobile-chat-cta span:nth-child(2){display:flex;flex-direction:column;align-items:flex-start;gap:1px}

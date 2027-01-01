@@ -21,8 +21,8 @@ export default function Hero() {
               style={{ fontWeight: 800, fontSize: '1.08rem' }}
             >
               <span aria-hidden="true">📞</span>{' '}
-              <span>Call Now — <strong>+1 888 425 9967</strong></span>{' '}
-              <span aria-hidden="true">→</span>
+              <span>Call Now — <strong className="hero-call-number">+1 888 425 9967</strong></span>{' '}
+              <span className="hero-call-arrow" aria-hidden="true">→</span>
             </button>
           </div>
           <div className="hero-chat-reassurance">
