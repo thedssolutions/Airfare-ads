@@ -13,6 +13,7 @@ import MilesSafety from '@/components/miles/MilesSafety';
 import MilesFaq from '@/components/miles/MilesFaq';
 import MilesCta from '@/components/miles/MilesCta';
 import MilesFooter from '@/components/miles/MilesFooter';
+import MilesFloating from '@/components/miles/MilesFloating';
 import MilesMobileBar from '@/components/miles/MilesMobileBar';
 import OfflineSupport from '@/components/OfflineSupport';
 import BackToTop from '@/components/BackToTop';
@@ -44,8 +45,9 @@ export default function MilesPointsPage() {
         <MilesCta />
       </main>
       <MilesFooter />
-      <MilesMobileBar />
+      <MilesFloating />
       <BackToTop threshold={550} />
+      <MilesMobileBar />
     </>
   );
 }

@@ -8,14 +8,17 @@ export default function ChatLaunch() {
     <button
       className="chat-launch"
       onClick={() => openChat('I would like to speak with a friendly travel specialist.', 'Floating chat button')}
-      aria-label="Call Airfare Travel now"
+      aria-label="Start a chat with Airfare Travel"
     >
-      <span className="chat-launch-dot" aria-hidden="true">◌</span>
-      <span className="chat-launch-copy">
-        <strong>Need a hand planning?</strong>
-        <small style={{ fontWeight: 800, fontSize: '15px', color: '#7A4D18' }}>📞 +1 888 425 9967</small>
+      <span className="chat-launch-dot" aria-hidden="true">
+        <svg fill="none" height="22" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" width="22">
+          <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"></path>
+        </svg>
       </span>
-      <span className="chat-launch-arrow" aria-hidden="true">→</span>
+      <span className="chat-launch-copy">
+        <strong>Chat</strong>
+        <small>Talk with a specialist</small>
+      </span>
     </button>
   );
 }

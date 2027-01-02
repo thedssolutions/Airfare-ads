@@ -18,9 +18,8 @@ export default function MilesFloating() {
           </svg>
         </span>
         <span>
-          <strong>Need help with your points?</strong>
-          <small>📞 +1 888 425 9967</small>
-          <small>Call Now</small>
+          <strong>Chat</strong>
+          <small>Talk with a specialist</small>
         </span>
         <span className="arrow">→</span>
       </button>

@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { TAWK_PROPERTY_ID, TAWK_WIDGET_ID, tawkConfigured } from '@/lib/chat';
 
 const ChatContext = createContext(null);
 
@@ -11,9 +12,49 @@ export function useChat() {
 }
 
 export default function ChatProvider({ children }) {
-  const openChat = useCallback(() => {
-    window.location.href = 'tel:+18884259967';
+  const [chatReady, setChatReady] = useState(false);
+
+  useEffect(() => {
+    if (!tawkConfigured) return undefined;
+
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
+    window.Tawk_API.onLoad = () => {
+      setChatReady(true);
+      window.Tawk_API.hideWidget?.();
+    };
+
+    const existingScript = document.querySelector('script[src*="embed.tawk.to"]');
+    if (existingScript) {
+      setChatReady(true);
+      return undefined;
+    }
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://embed.tawk.to/${TAWK_PROPERTY_ID}/${TAWK_WIDGET_ID}`;
+    script.charset = 'UTF-8';
+    script.setAttribute('crossorigin', '*');
+    document.body.appendChild(script);
+
+    return undefined;
   }, []);
+
+  const openChat = useCallback((topic) => {
+    if (topic) {
+      window.sessionStorage.setItem('chatTopic', topic);
+    }
+
+    if (window.Tawk_API?.maximize) {
+      window.Tawk_API.showWidget?.();
+      window.Tawk_API.maximize();
+      return;
+    }
+
+    if (!chatReady) {
+      window.location.href = 'tel:+18884259967';
+    }
+  }, [chatReady]);
 
   const value = useMemo(
     () => ({

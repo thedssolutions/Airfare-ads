@@ -1,8 +1,11 @@
 import '../(home)/globals.css';
 import './legal.css';
+import './refund-assistance.css';
 import ChatProvider from '@/components/ChatProvider';
+import ChatLaunch from '@/components/ChatLaunch';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import MobileBar from '@/components/MobileBar';
 
 export const viewport = {
   width: 'device-width',
@@ -32,6 +35,8 @@ export default function LegalRootLayout({ children }) {
           <Header isSubpage />
           {children}
           <Footer />
+          <ChatLaunch />
+          <MobileBar />
         </ChatProvider>
       </body>
     </html>

@@ -83,7 +83,7 @@ export default function MilesHeader() {
         </nav>
         <button
           className="btn header-call-button"
-          onClick={() => openChat('', 'Mobile miles header call button')}
+          onClick={() => { window.location.href = 'tel:+18884259967'; }}
           aria-label="Call Airfare Travel now"
           title="+1 888 425 9967"
         >

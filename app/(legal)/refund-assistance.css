@@ -1,0 +1,94 @@
+.refund-assistance{background:linear-gradient(180deg,#f7f4ed 0%,#f1ece2 100%);color:#142b40}
+.refund-assistance .eyebrow{color:#875c2a;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.refund-hero{padding:34px 0 24px}
+.refund-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;padding:18px;background:linear-gradient(125deg,#0c2134,#18334b 62%,#28445b);border:1px solid rgba(213,166,94,.42);border-radius:24px;overflow:hidden}
+.refund-hero-copy{display:flex;flex-direction:column;justify-content:center;padding:30px 20px 28px 28px}
+.refund-hero-copy .eyebrow{color:#f0c982}
+.refund-hero h1{font:500 clamp(40px,4.5vw,59px)/1.04 'Playfair Display',serif;color:#fffdf7;margin:14px 0 17px;text-wrap:balance}
+.refund-hero h1 em{color:#edc27b;font-style:normal}
+.refund-lead{color:#e2e8ed;font-size:18px;line-height:1.64;max-width:570px}
+.refund-note{color:#f1d9ad;font-size:15px;line-height:1.5;margin:16px 0}
+.refund-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 13px}
+.refund-primary,.refund-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:15px 22px;border-radius:10px;font-weight:700}
+.refund-primary{background:linear-gradient(135deg,#f2d08e,#d6a65d 62%,#c58d42);border:1px solid #f3d9a9;color:#162b40!important}
+.refund-secondary{background:rgba(255,255,255,.06);border:1px solid rgba(237,199,126,.75);color:#fff7e8!important}
+.refund-phone{color:#e6edf3;font-size:16px}
+.refund-phone a{color:#f3d08f!important;font-size:19px;font-weight:700;text-decoration:underline!important}
+.refund-hero-photo{position:relative;min-height:480px;border-radius:17px;overflow:hidden;border:1px solid rgba(240,207,145,.38)}
+.refund-hero-photo img{width:100%;height:100%;min-height:480px;object-fit:cover;object-position:58% center;display:block}
+.refund-photo-caption{position:absolute;left:20px;right:20px;bottom:20px;padding:17px 19px;background:rgba(9,27,43,.94);border:1px solid rgba(240,207,145,.62);border-radius:12px;color:#fff}
+.refund-photo-caption strong{display:block;font:500 22px 'Playfair Display',serif}
+.refund-photo-caption span{display:block;margin-top:4px;font-size:14px;color:#dce4eb}
+.refund-trust{padding:16px 0 30px}
+.refund-trust-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fffefa;border:1px solid #dfd3bf;border-radius:16px;overflow:hidden}
+.refund-trust-grid article{display:flex;align-items:flex-start;gap:12px;padding:20px 21px;border-right:1px solid #e2d7c5}
+.refund-trust-grid article:last-child{border-right:0}
+.refund-check{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:#f3e7d3;color:#93612a;font-weight:700}
+.refund-trust-grid strong{display:block;font-size:15px;color:#1a3044}
+.refund-trust-grid p{font-size:13px;line-height:1.5;color:#536274;margin:3px 0 0}
+.refund-section{padding:30px 0 76px}
+.refund-section-soft{background:linear-gradient(180deg,#eee7da,#f4f0e7);border-top:1px solid #e3d7c6;border-bottom:1px solid #e3d7c6}
+.refund-section-head{text-align:center;max-width:790px;margin:0 auto 34px}
+.refund-section-head .eyebrow{display:inline-block;padding:6px 11px;border:1px solid #e0c89f;border-radius:99px;background:#fbf4e8}
+.refund-section-head h2{font:500 clamp(32px,3.6vw,45px)/1.15 'Playfair Display',serif;color:#172d42;margin:12px 0 13px}
+.refund-section-head p{font-size:17px;line-height:1.65;color:#536274;max-width:740px;margin:0 auto}
+.refund-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.refund-card{position:relative;padding:27px 25px 24px;background:#fffefa;border:1px solid #e0d6c7;border-radius:17px;box-shadow:0 10px 28px rgba(18,40,60,.06)}
+.refund-card-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#fbefd9,#ead5b0);border:1px solid #e2c89d;color:#875923;font-size:22px;font-weight:700}
+.refund-card h3{font:500 22px/1.23 'Playfair Display',serif;color:#173049;margin:17px 0 10px}
+.refund-card p{font-size:16px;line-height:1.62;color:#536274;margin:0 0 18px}
+.refund-card a{display:inline-flex;align-items:center;min-height:42px;padding:9px 13px;border-radius:8px;background:#f4ead9;border:1px solid #e3cda9;color:#71491e!important;font-size:14px;font-weight:700}
+.refund-call-band{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;padding:30px 32px;border-radius:18px;background:linear-gradient(115deg,#152d43,#274359);color:#fff}
+.refund-call-band h2{font:500 29px/1.2 'Playfair Display',serif;margin:6px 0 0}
+.refund-call-band .eyebrow{color:#edc77e}
+.refund-call-band>a{min-height:52px;padding:13px 18px;border-radius:9px;background:linear-gradient(135deg,#f2d08e,#d6a65d);color:#172b3d!important;font-weight:800;white-space:nowrap}
+.refund-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.refund-steps article{padding:22px;background:#fffefa;border:1px solid #ded3c1;border-radius:14px}
+.refund-steps article>span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e8c17c;color:#172b3e;font-weight:700}
+.refund-steps h3{font:500 21px 'Playfair Display',serif;color:#173049;margin:12px 0 5px}
+.refund-steps p{font-size:14px;line-height:1.65;color:#536274;margin:0}
+.refund-faq{padding:30px 0 76px;background:#eee7da;border-top:1px solid #e3d7c6}
+.refund-faq-inner{max-width:930px}
+.refund-details details{background:#fffefa;border:1px solid #ded3c1;border-radius:11px;margin:10px 0;padding:0 19px}
+.refund-details summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;list-style:none;font-weight:700;font-size:16px;color:#172b3d}
+.refund-details summary::-webkit-details-marker{display:none}
+.refund-details summary:after{content:'+';font-size:23px;color:#9c6b2d}
+.refund-details details[open] summary:after{content:'−'}
+.refund-details p{font-size:15px;line-height:1.7;color:#536274;margin:0 0 18px}
+
+@media(max-width:900px){
+  .refund-hero-grid{grid-template-columns:1fr 1fr}
+  .refund-trust-grid{grid-template-columns:1fr 1fr}
+  .refund-trust-grid article:nth-child(2){border-right:0}
+  .refund-trust-grid article:nth-child(-n+2){border-bottom:1px solid #e2d7c5}
+  .refund-card-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .refund-hero{padding:20px 0 15px}
+  .refund-hero-grid{grid-template-columns:1fr;gap:0;padding:10px;border-radius:18px}
+  .refund-hero-photo{order:-1;min-height:235px;border-radius:13px}
+  .refund-hero-photo img{min-height:235px;height:235px}
+  .refund-hero-copy{padding:23px 15px 19px}
+  .refund-hero h1{font-size:clamp(34px,9vw,43px);line-height:1.08;margin:9px 0 12px}
+  .refund-lead{font-size:17px;line-height:1.57}
+  .refund-actions{display:grid}
+  .refund-primary,.refund-secondary{width:100%;min-height:58px}
+  .refund-trust{padding:14px 0 26px}
+  .refund-trust-grid{grid-template-columns:1fr 1fr}
+  .refund-trust-grid article{display:block;padding:14px 12px}
+  .refund-check{width:34px;height:34px;margin-bottom:8px}
+  .refund-section{padding:22px 0 50px}
+  .refund-section-head{margin-bottom:22px}
+  .refund-section-head h2{font-size:32px}
+  .refund-section-head p{font-size:16px}
+  .refund-card-grid,.refund-steps{grid-template-columns:1fr;gap:11px}
+  .refund-card{padding:20px 18px}
+  .refund-card h3{font-size:21px}
+  .refund-card p{font-size:15.5px}
+  .refund-call-band{display:block;padding:25px 20px}
+  .refund-call-band h2{font-size:26px}
+  .refund-call-band>a{display:block;margin-top:18px;text-align:center}
+  .refund-details summary{min-height:62px;font-size:15px}
+  .refund-faq{padding:22px 0 50px}
+  .legal-body-root .chat-launch{display:none!important}
+}
